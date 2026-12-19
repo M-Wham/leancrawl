@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local MCP client config (may contain an API key)
+.mcp.json
+
+# Claude Code config — local tooling only
+.claude/
+
+# Local deployment notes and personal working files
+deploy/
+PLAN.md
+TODO.md
+CLAUDE.md
+
+# Test scrape output — local scratch only
+test/
+
+# Coverage
+coverage/
+
+# Caches, local databases, logs
+.cache/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

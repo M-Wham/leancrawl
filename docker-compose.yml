@@ -1,0 +1,30 @@
+services:
+  leancrawl:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  # Optional: SearXNG self-hosted search engine
+  # Start with: docker compose --profile search up -d
+  # Then set SEARCH_BACKEND=searxng and SEARCH_SEARXNG_URL=http://searxng:8080 in .env
+  searxng:
+    image: searxng/searxng:latest
+    profiles: [search]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - searxng_data:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080
+
+volumes:
+  searxng_data:
